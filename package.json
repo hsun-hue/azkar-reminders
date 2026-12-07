@@ -3,8 +3,8 @@
   "private": true,
   "description": "Prayer-time reminders for the azkar app: a small Web Push server (Cloudflare Worker + D1).",
   "scripts": {
-    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
-    "dev": "wrangler d1 migrations apply DB --local && wrangler dev --test-scheduled"
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --test-scheduled"
   },
   "devDependencies": {
     "wrangler": "^4.40.0"
@@ -12,9 +12,15 @@
   "cloudflare": {
     "label": "Azkar reminders",
     "bindings": {
-      "DB": { "description": "Each phone's push address and the times of its next reminders." },
-      "APP_ORIGINS": { "description": "The web app allowed to use this server (leave as is)." },
-      "VAPID_SUBJECT": { "description": "Contact URL sent with each push (leave as is)." }
+      "DB": {
+        "description": "Each phone's push address and the times of its next reminders."
+      },
+      "APP_ORIGINS": {
+        "description": "The web app allowed to use this server (leave as is)."
+      },
+      "VAPID_SUBJECT": {
+        "description": "Contact URL sent with each push (leave as is)."
+      }
     }
   }
 }
